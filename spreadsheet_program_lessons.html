@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102a43">
+<title>Spreadsheet Program | Chumphon Vocational College</title>
+<style>
+:root{--navy:#102a43;--navy2:#173f5f;--teal:#27c2b8;--gold:#ffbd59;--ink:#17324d;--muted:#60758a;--paper:#f4f8fb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;padding:16px clamp(16px,4vw,54px);display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:4px solid var(--teal)}
+.brand{display:flex;align-items:center;gap:14px}.brand-mark{width:100px;height:100px;flex:0 0 100px;border:2px solid #ffffff70;border-radius:50%;overflow:hidden;background:#fff;display:grid;place-items:center}.brand-mark img{width:100%;height:100%;object-fit:contain;padding:3px}.brand h1{font-size:clamp(18px,2.2vw,25px);line-height:1.25}.brand small{display:block;font-weight:500;color:#b8d5e8;font-size:13px;margin-top:4px}.header-tag{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#b8d5e8;font-weight:700;text-align:right;line-height:1.7}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px;background:#fff;border-bottom:1px solid #dce7ef;box-shadow:0 5px 18px #173f5f0c}nav a{color:var(--navy);text-decoration:none;padding:8px 13px;border-radius:9px;font-size:13px;font-weight:750}nav a:hover{background:#e4f7f5;color:#087d78}
+.page-intro{max-width:1400px;margin:auto;padding:30px clamp(16px,3vw,38px) 18px}.kicker{font-size:11px;letter-spacing:1.8px;color:#078b83;font-weight:850;text-transform:uppercase}.page-intro h2{font-size:clamp(25px,3vw,36px);color:var(--navy);line-height:1.2;margin:5px 0 8px}.page-intro p{color:var(--muted);font-size:14px}
+.main-layout{display:grid;grid-template-columns:minmax(280px,370px) minmax(0,1fr);gap:22px;max-width:1400px;margin:auto;padding:8px clamp(16px,3vw,38px) 48px;align-items:start}
+.sidebar,.frame{background:#fff;border:1px solid #dce7ef;border-radius:18px;box-shadow:0 8px 28px #173f5f0c;overflow:hidden}
+.sidebar{position:sticky;top:14px;max-height:calc(100vh - 28px);display:flex;flex-direction:column}.sidebar-heading{padding:18px 20px 14px;background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff}.sidebar-heading h3{font-size:17px;color:#70e2d7}.sidebar-heading p{font-size:12px;color:#c5dce9;margin-top:3px}.topic-list{padding:10px;overflow-y:auto;overscroll-behavior:contain}
+.topic-btn{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:11px 10px;margin:2px 0;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--ink);cursor:pointer;transition:.18s;font:inherit}.topic-btn:hover{background:#eff9f8;border-color:#c8eeea}.topic-btn.active{background:#e4f7f5;border-color:#83d9d1;color:#075f60;box-shadow:inset 3px 0 0 var(--teal)}.topic-number{flex:0 0 34px;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:#edf3f7;color:#426178;font-size:12px;font-weight:900}.topic-btn.active .topic-number{background:var(--navy);color:var(--gold)}.topic-name{font-size:13px;font-weight:700;line-height:1.35;flex:1}.chevron{font-size:22px;color:#8aa0af;line-height:1}
+.frame{padding:clamp(16px,2.5vw,28px);min-width:0}.viewer-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.eyebrow{font-size:11px;letter-spacing:1.4px;color:#078b83;font-weight:850;text-transform:uppercase}.lesson-count{font-size:12px;font-weight:800;color:#087d78;background:#e2f7f4;padding:7px 11px;border-radius:999px}.frame h2{font-size:clamp(21px,2.5vw,30px);line-height:1.25;color:var(--navy);margin-bottom:8px}.description{font-size:14px;color:var(--muted);margin-bottom:18px}.image-stage{width:100%;min-height:360px;display:flex;align-items:center;justify-content:center;background:#102a43;border:1px solid #244e67;border-radius:15px;padding:10px;overflow:hidden}.image-stage img{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;object-fit:contain;border-radius:9px}.image-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:12px}.image-caption strong{color:var(--navy)}.hint{display:flex;align-items:center;gap:8px;background:#edf6fa;padding:12px 14px;border-radius:11px;margin-top:18px;color:#526b7e;font-size:13px}
+.viewer-toolbar{display:flex;justify-content:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.fullscreen-control{display:flex;justify-content:center;align-items:center;width:100%;margin:12px auto 4px}
+.fullscreen-btn{min-width:190px;padding:11px 20px;font-size:13px}
+.tool-btn{padding:9px 12px;background:#eaf7fb;border:1px solid #2c9ebd;color:#14536a;border-radius:9px;cursor:pointer;font-size:12px;font-weight:750;transition:.2s}
+.tool-btn:hover,.tool-btn.active{background:#4fd1ff;color:#062a38;box-shadow:0 0 10px #4fd1ff55}
+.canvas-wrapper{position:relative;display:flex;align-items:center;justify-content:center;width:100%;max-width:100%;min-height:520px;margin:0 auto;border:1px solid #244e67;box-shadow:0 0 18px #173f5f25;overflow:hidden;cursor:grab;touch-action:none}
+.canvas-wrapper:active{cursor:grabbing}
+.canvas-inner{position:relative;display:inline-block;flex:0 0 auto;max-width:100%;margin:auto;transform-origin:center center;will-change:transform;line-height:0}
+.canvas-inner img{display:block;width:auto;height:auto;max-width:min(100%,1100px);max-height:82vh;object-fit:contain;pointer-events:none;user-select:none}
+.canvas-inner canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto}
+@media(max-width:850px){.canvas-wrapper{min-height:380px}.canvas-inner img{max-height:76vh}}
+@media(max-width:520px){.canvas-wrapper{min-height:260px}.canvas-inner img{max-width:100%;max-height:68vh}.tool-btn{font-size:11px;padding:8px 9px}}
+.canvas-wrapper:fullscreen{width:100vw;height:100vh;min-height:100vh;max-width:none;background:#071827;border:0;border-radius:0;padding:20px;z-index:9999}
+.canvas-wrapper:fullscreen .canvas-inner{max-width:100%;max-height:100%}
+.canvas-wrapper:fullscreen .canvas-inner img{max-width:100%;max-height:calc(100vh - 40px)}
+.canvas-wrapper:fullscreen .canvas-inner canvas{max-width:100%;max-height:100%}
+.canvas-wrapper:-webkit-full-screen{width:100vw;height:100vh;min-height:100vh;background:#071827;padding:20px;border:0;border-radius:0}
+.canvas-wrapper:-webkit-full-screen .canvas-inner img{max-width:100%;max-height:calc(100vh - 40px)}
+footer{background:var(--navy);color:#d0e2ed;padding:24px 20px;text-align:center;font-size:13px}footer strong{color:var(--gold)}
+@media(max-width:850px){.main-layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:360px}.topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.image-stage{min-height:260px}}
+@media(max-width:520px){.header-tag{display:block;font-size:10px}.brand-mark{width:68px;height:68px;flex-basis:68px}.topic-list{grid-template-columns:1fr}.sidebar{max-height:340px}.image-stage{min-height:200px;padding:6px}.image-stage img{max-height:60vh}}
+
+/* Examination modal */
+.exam-modal{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,20,34,.72)}
+.exam-modal.open{display:flex}
+.exam-dialog{width:min(680px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:20px;box-shadow:0 24px 70px #0005}
+.exam-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 24px;background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff}
+.exam-dialog-head h2{font-size:23px;line-height:1.25;margin:0 0 5px}
+.exam-dialog-head p{font-size:13px;color:#c5dce9}
+.exam-close{border:0;border-radius:9px;background:#ffffff20;color:#fff;font-size:25px;line-height:1;padding:5px 11px;cursor:pointer}
+.exam-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:22px}
+.exam-card{display:flex;flex-direction:column;gap:7px;padding:16px;border:1px solid #dce7ef;border-radius:13px;background:#f9fcfe}
+.exam-card h3{font-size:16px;color:var(--navy)}
+.exam-date{font-size:12px;color:var(--muted)}
+.exam-status{font-size:12px;font-weight:800}
+.exam-status.available{color:#087d54}
+.exam-status.upcoming{color:#946000}
+.exam-status.closed{color:#a13b3b}
+.exam-link{display:inline-flex;justify-content:center;align-items:center;margin-top:4px;padding:9px 12px;border-radius:9px;background:var(--navy);color:#fff;text-decoration:none;font-size:12px;font-weight:800}
+.exam-link[aria-disabled="true"]{background:#dce4ea;color:#738493;pointer-events:none}
+.exam-dialog-foot{padding:0 22px 20px;color:var(--muted);font-size:12px}
+@media(max-width:520px){.exam-options{grid-template-columns:1fr;padding:16px}.exam-dialog-head{padding:18px}.exam-dialog-head h2{font-size:20px}}
+
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="brand-mark"><img src="https://image2url.com/r2/default/images/1769014503355-aed3a663-edee-4712-974b-a5aa8787a845.png" alt="College logo"></div><h1>Spreadsheet Program <small>Chumphon Vocational College</small></h1></div><div class="header-tag">Chumphon Vocational College<br>General Relations Department</div></header>
+<nav aria-label="Main navigation"><a href="index.html">Home Portal</a><a href="#examination" id="examinationNavLink" aria-haspopup="dialog" aria-controls="examModal">Examination Section</a></nav>
+<section class="page-intro"><div class="kicker">Learning modules</div><h2>Spreadsheet Program</h2><p>Select a topic from the list on the left. The corresponding lesson image will appear on the right.</p></section>
+<main class="main-layout">
+<aside class="sidebar" aria-label="Spreadsheet Program topic list"><div class="sidebar-heading"><h3>Course Topics</h3><p>18 lessons · Select a lesson to view its image</p></div><div class="topic-list"><button class="topic-btn active" type="button" data-index="0" aria-pressed="true"><span class="topic-number">01</span><span class="topic-name">Introduction to Spreadsheet Programs</span><span class="chevron">›</span></button>
+<button class="topic-btn" type="button" data-index="1" aria-pressed="false"><span class="topic-number">02</span><span class="topic-name">Spreadsheet Interface and Workbook Management</span><span class="chevron">›</span></button>
+<button class="topic-btn" type="button" data-index="2" aria-pressed="false"><span class="topic-number">03</span><span class="topic-name">Data Entry, Editing, and Formatting</span><span class="chevron">›</span></button>
+<button class="topic-btn" type="button" data-index="3" aria-pressed="false"><span class="topic-number">04</span><span class="topic-name">Worksheet and Workbook Operations</span><span class="chevron">›</span></button>
+<button class="topic-btn" type="button" data-index="4" aria-pressed="false"><span class="topic-number">05</span><span class="topic-name">Basic Formulas and Arithmetic Operations</span><span class="chevron">›</span></button>
+<button class="topic-btn" type="button" data-index="5" aria-pressed="false"><span class="topic-number">06</span><span class="topic-name">Cell References and Formula Copying</span><span class="chevron">›</span></button>
+<button class="topic-btn" type="button" data-index="6" aria-pressed="false"><span class="topic-number">07</span><span class="topic-name">Essential Spreadsheet Functions</span><span class="chevron">›</span></button>
+<button class="topic-btn" type="button" data-index="7" aria-pressed="false"><span class="topic-number">08</span><span class="topic-name">Logical and Conditional Functions</span><span class="chevron">›</span></button>
+<button class="topic-btn" type="button" data-index="8" aria-pressed="false"><span class="topic-number">09</span><span class="topic-name">Text, Date, and Lookup Functions</span><span class="chevron">›</span></button>
+<button class="topic-btn" type="button" data-index="9" aria-pressed="false"><span class="topic-number">10</span><span class="topic-name">Data Sorting, Filtering, and Validation</span><span class="chevron">›</span></button>
+<button class="topic-btn" type="button" data-index="10" aria-pressed="false"><span class="topic-number">11</span><span class="topic-name">Tables and Structured Data Management</span><span class="chevron">›</span></button>
+<button class="topic-btn" type="button" data-index="11" aria-pressed="false"><span class="topic-number">12</span><span class="topic-name">Charts and Data Visualization</span><span class="chevron">›</span></button>
+<button class="topic-btn" type="button" data-index="12" aria-pressed="false"><span class="topic-number">13</span><span class="topic-name">Conditional Formatting and PivotTables</span><span class="chevron">›</span></button>
+<button class="topic-btn" type="button" data-index="13" aria-pressed="false"><span class="topic-number">14</span><span class="topic-name">Business Applications and Spreadsheet Reporting</span><span class="chevron">›</span></button>
+<button class="topic-btn" type="button" data-index="14" aria-pressed="false"><span class="topic-number">15</span><span class="topic-name">Introduction to Excel VBA and the Developer Environment</span><span class="chevron">›</span></button>
+<button class="topic-btn" type="button" data-index="15" aria-pressed="false"><span class="topic-number">16</span><span class="topic-name">VBA Programming Fundamentals</span><span class="chevron">›</span></button>
+<button class="topic-btn" type="button" data-index="16" aria-pressed="false"><span class="topic-number">17</span><span class="topic-name">VBA Automation and Spreadsheet Project Development</span><span class="chevron">›</span></button>
+<button class="topic-btn" type="button" data-index="17" aria-pressed="false"><span class="topic-number">18</span><span class="topic-name">Final Project Presentation, Testing, and Evaluation</span><span class="chevron">›</span></button></div></aside>
+<section class="frame" aria-live="polite">
+<div class="viewer-top"><div class="eyebrow" id="lessonEyebrow">MAIN COURSE IMAGE</div><div class="lesson-count" id="lessonCount">Course Overview</div></div>
+<h2 id="lessonTitle">Spreadsheet Program</h2><p class="description" id="lessonDescription">Course overview and visual introduction.</p>
+<div class="viewer-toolbar">
+ <button id="modePanBtn" class="tool-btn active" type="button">🖐️ Pan &amp; Zoom Mode</button>
+ <button id="modeDrawBtn" class="tool-btn" type="button">✏️ Write / Highlight Mode</button>
+ <button id="zoomInBtn" class="tool-btn" type="button">➕ Zoom In</button>
+ <button id="zoomOutBtn" class="tool-btn" type="button">➖ Zoom Out</button>
+ <button id="resetBtn" class="tool-btn" type="button">🔄 Reset View</button>
+ <button id="clearBtn" class="tool-btn" type="button">🗑️ Clear Markings</button>
+</div>
+<div class="image-stage canvas-wrapper" id="canvasWrapper">
+ <div class="canvas-inner" id="canvasInner">
+  <img id="lessonImage" src="https://cdn.imageurl.net/i/6e792e56-9edc-49b8-bf9d-09c3676e6ce2.png" alt="Spreadsheet Program main course image" draggable="false">
+  <canvas id="drawCanvas"></canvas>
+ </div>
+</div>
+<div class="fullscreen-control"><button id="fullscreenBtn" class="tool-btn fullscreen-btn" type="button">⛶ View Full Screen</button></div>
+<div class="image-caption"><span id="imageCaption"><strong>Main image</strong> · Spreadsheet Program overview</span><span>Choose another topic from the left to change this image.</span></div>
+<div class="hint"><span>💡</span><span>Tip: Select any lesson title on the left to display its image in this panel.</span></div>
+</section></main>
+
+<div class="exam-modal" id="examModal" role="dialog" aria-modal="true" aria-labelledby="examModalTitle">
+ <div class="exam-dialog">
+  <div class="exam-dialog-head">
+   <div><h2 id="examModalTitle">Examination Section</h2><p>Select an assessment to check its schedule and open the exam.</p></div>
+   <button class="exam-close" id="examModalClose" type="button" aria-label="Close examination menu">&times;</button>
+  </div>
+  <div class="exam-options" id="examOptions">
+   <article class="exam-card" data-start="2026-12-21" data-end="2026-12-27">
+    <h3>Quiz 1</h3><p class="exam-date">Week 4 · November 9–15, 2026</p><p class="exam-status"></p>
+    <a class="exam-link" href="spreadsheet_program_quiz_1_connected.html">Open Quiz 1</a>
+   </article>
+   <article class="exam-card" data-start="2026-12-21" data-end="2026-12-27">
+    <h3>Quiz 2</h3><p class="exam-date">Week 8 · December 7–13, 2026</p><p class="exam-status"></p>
+    <a class="exam-link" href="spreadsheet_program_quiz_2_connected.html">Open Quiz 2</a>
+   </article>
+   <article class="exam-card" data-start="2027-01-04" data-end="2027-01-10">
+    <h3>Quiz 3</h3><p class="exam-date">Week 12 · January 4–10, 2027</p><p class="exam-status"></p>
+    <a class="exam-link" href="spreadsheet_program_quiz_3_connected.html">Open Quiz 3</a>
+   </article>
+   <article class="exam-card" data-start="2027-02-01" data-end="2027-02-07">
+    <h3>Quiz 4</h3><p class="exam-date">Week 16 · February 1–7, 2027</p><p class="exam-status"></p>
+    <a class="exam-link" href="spreadsheet_program_quiz_4_connected.html">Open Quiz 4</a>
+   </article>
+   <article class="exam-card" data-start="2026-12-21" data-end="2026-12-31">
+    <h3>Midterm Exam</h3><p class="exam-date">Week 9 · December 14–20, 2026</p><p class="exam-status"></p>
+    <a class="exam-link" href="midterm_spreadsheet_program_connected.html">Open Midterm Exam</a>
+   </article>
+   <article class="exam-card" data-start="2027-02-08" data-end="2027-02-14">
+    <h3>Final Exam</h3><p class="exam-date">Week 17 · February 8–14, 2027</p><p class="exam-status"></p>
+    <a class="exam-link" href="final_exam_spreadsheet_program_connected.html">Open Final Exam</a>
+   </article>
+  </div>
+  <p class="exam-dialog-foot">Exams become available automatically during their scheduled date range. Each exam link is set up as a separate HTML page.</p>
+ </div>
+</div>
+
+<footer><p><strong>Chumphon Vocational College</strong> · Spreadsheet Program</p><p>General Relations Department</p></footer>
+<script>
+// Require a valid Spreadsheet Program portal session before showing lessons.
+(() => { const student = sessionStorage.getItem('sp_692191005_active_student'); const admin = sessionStorage.getItem('sp_692191005_admin_session'); if (!student && !admin) { alert('Please log in through the Home Portal first.'); window.location.replace('index.html'); } })();
+const lessons = [{"title": "Introduction to Spreadsheet Programs", "image": "https://cdn.imageurl.net/i/84dbfe1b-5f37-4429-aba6-2f6317caa9c7.png"}, {"title": "Spreadsheet Interface and Workbook Management", "image": "https://cdn.imageurl.net/i/8604fc23-5aa6-4d10-96be-4c9617294b98.png"}, {"title": "Data Entry, Editing, and Formatting", "image": "https://cdn.imageurl.net/i/b40bd400-9b6e-46c8-9e0f-e1ac790f4cb7.png"}, {"title": "Worksheet and Workbook Operations", "image": "https://cdn.imageurl.net/i/bfa0c667-3544-499b-b651-ea916db9148b.png"}, {"title": "Basic Formulas and Arithmetic Operations", "image": "https://cdn.imageurl.net/i/0c8dd465-8ba2-4b20-9a65-a76e795f1071.png"}, {"title": "Cell References and Formula Copying", "image": "https://cdn.imageurl.net/i/674d0eee-d1e9-477c-b2a7-0f1f77b9ef08.png"}, {"title": "Essential Spreadsheet Functions", "image": "https://cdn.imageurl.net/i/946dac6a-18dc-4093-824d-84c892e57043.png"}, {"title": "Logical and Conditional Functions", "image": "https://cdn.imageurl.net/i/f12ae307-f531-4b22-bd06-3b117c59032c.png"}, {"title": "Text, Date, and Lookup Functions", "image": "https://cdn.imageurl.net/i/b61e5e41-2f10-4f56-aa43-03bf4de91c19.png"}, {"title": "Data Sorting, Filtering, and Validation", "image": "https://cdn.imageurl.net/i/ee25b9d9-5552-4877-8c75-73dee7449d22.png"}, {"title": "Tables and Structured Data Management", "image": "https://cdn.imageurl.net/i/382a3db2-c1a5-4308-b208-6c439e1eaa4c.png"}, {"title": "Charts and Data Visualization", "image": "https://cdn.imageurl.net/i/82720fa4-503c-4031-926f-b3026774b6c1.png"}, {"title": "Conditional Formatting and PivotTables", "image": "https://cdn.imageurl.net/i/b1a20b54-338c-4524-a68e-2587c0cff6e5.png"}, {"title": "Business Applications and Spreadsheet Reporting", "image": "https://cdn.imageurl.net/i/75a35a8e-97b2-4f74-8347-fd3ba42587f7.png"}, {"title": "Introduction to Excel VBA and the Developer Environment", "image": "https://cdn.imageurl.net/i/8501378d-d56a-4771-b72e-af4574c25ed2.png"}, {"title": "VBA Programming Fundamentals", "image": "https://cdn.imageurl.net/i/f1846f37-413e-4035-8d92-5e5123abd706.png"}, {"title": "VBA Automation and Spreadsheet Project Development", "image": "https://cdn.imageurl.net/i/1533c24c-09d9-4d38-9ad7-d91711cf94e6.png"}, {"title": "Final Project Presentation, Testing, and Evaluation", "image": "https://cdn.imageurl.net/i/f21b5d68-b0c4-4840-a40f-c7da17a009e9.png"}];
+const buttons = [...document.querySelectorAll('.topic-btn')];
+const wrapper = document.getElementById('canvasWrapper');
+const inner = document.getElementById('canvasInner');
+const image = document.getElementById('lessonImage');
+const canvas = document.getElementById('drawCanvas');
+const ctx = canvas.getContext('2d');
+
+let scale = 1, panX = 0, panY = 0;
+let mode = 'pan', isDragging = false, isDrawing = false;
+let startX = 0, startY = 0, lastX = 0, lastY = 0;
+
+function sizeCanvas() {
+ if (!image.naturalWidth || !image.naturalHeight) return;
+ canvas.width = image.naturalWidth;
+ canvas.height = image.naturalHeight;
+ canvas.style.width = '100%';
+ canvas.style.height = '100%';
+}
+image.addEventListener('load', () => {
+ sizeCanvas();
+ resetView();
+});
+if (image.complete) sizeCanvas();
+
+function updateTransform() {
+ inner.style.transform = `translate(${panX}px,${panY}px) scale(${scale})`;
+}
+function setMode(nextMode) {
+ mode = nextMode;
+ document.getElementById('modePanBtn').classList.toggle('active', mode === 'pan');
+ document.getElementById('modeDrawBtn').classList.toggle('active', mode === 'draw');
+ wrapper.style.cursor = mode === 'pan' ? 'grab' : 'crosshair';
+}
+function zoomIn() { scale = Math.min(scale * 1.25, 5); updateTransform(); }
+function zoomOut() {
+ scale = Math.max(scale / 1.25, 1);
+ if (scale === 1) { panX = 0; panY = 0; }
+ updateTransform();
+}
+function resetView() { scale = 1; panX = 0; panY = 0; updateTransform(); }
+function clearMarkings() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+
+document.getElementById('modePanBtn').addEventListener('click', () => setMode('pan'));
+document.getElementById('modeDrawBtn').addEventListener('click', () => setMode('draw'));
+document.getElementById('zoomInBtn').addEventListener('click', zoomIn);
+document.getElementById('zoomOutBtn').addEventListener('click', zoomOut);
+const fullscreenBtn = document.getElementById('fullscreenBtn');
+fullscreenBtn.addEventListener('click', async () => {
+  try {
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      if (wrapper.requestFullscreen) await wrapper.requestFullscreen();
+      else if (wrapper.webkitRequestFullscreen) wrapper.webkitRequestFullscreen();
+    } else if (document.exitFullscreen) {
+      await document.exitFullscreen();
+    } else if (document.webkitExitFullscreen) {
+      document.webkitExitFullscreen();
+    }
+  } catch (error) {
+    console.warn('Fullscreen is not available in this browser.', error);
+  }
+});
+function updateFullscreenButton() {
+  const active = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  fullscreenBtn.textContent = active ? '⛶ Exit Full Screen' : '⛶ View Full Screen';
+}
+document.addEventListener('fullscreenchange', updateFullscreenButton);
+document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
+document.getElementById('resetBtn').addEventListener('click', resetView);
+document.getElementById('clearBtn').addEventListener('click', clearMarkings);
+document.addEventListener('fullscreenchange', () => {
+  wrapper.style.alignItems = 'center';
+  wrapper.style.justifyContent = 'center';
+});
+
+wrapper.addEventListener('wheel', e => {
+ e.preventDefault();
+ const rect = wrapper.getBoundingClientRect();
+ const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+ const next = Math.max(1, Math.min(scale * (e.deltaY < 0 ? 1.15 : 1/1.15), 5));
+ if (next === 1) { panX = 0; panY = 0; }
+ else {
+  panX = mx - (mx - panX) * (next / scale);
+  panY = my - (my - panY) * (next / scale);
+ }
+ scale = next; updateTransform();
+}, {passive:false});
+
+wrapper.addEventListener('pointerdown', e => {
+ if (e.button !== 0) return;
+ wrapper.setPointerCapture(e.pointerId);
+ if (mode === 'pan') {
+  isDragging = true; startX = e.clientX - panX; startY = e.clientY - panY;
+  wrapper.style.cursor = 'grabbing';
+ } else {
+  isDrawing = true;
+  const rect = canvas.getBoundingClientRect();
+  lastX = (e.clientX - rect.left) * canvas.width / rect.width;
+  lastY = (e.clientY - rect.top) * canvas.height / rect.height;
+ }
+});
+wrapper.addEventListener('pointermove', e => {
+ if (isDragging && mode === 'pan') {
+  panX = e.clientX - startX; panY = e.clientY - startY; updateTransform();
+ } else if (isDrawing && mode === 'draw') {
+  const rect = canvas.getBoundingClientRect();
+  const x = (e.clientX - rect.left) * canvas.width / rect.width;
+  const y = (e.clientY - rect.top) * canvas.height / rect.height;
+  ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(x, y);
+  ctx.strokeStyle = 'rgba(255,235,59,.8)'; ctx.lineWidth = Math.max(8, canvas.width / 180);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+  lastX = x; lastY = y;
+ }
+});
+function stopPointer() {
+ isDragging = false; isDrawing = false;
+ if (mode === 'pan') wrapper.style.cursor = 'grab';
+}
+wrapper.addEventListener('pointerup', stopPointer);
+wrapper.addEventListener('pointercancel', stopPointer);
+
+function showLesson(index) {
+ const lesson = lessons[index];
+ if (!lesson) return;
+ buttons.forEach((button, i) => {
+  const selected = i === index;
+  button.classList.toggle('active', selected);
+  button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+ });
+ document.getElementById('lessonEyebrow').textContent = `LESSON ${String(index + 1).padStart(2, '0')}`;
+ document.getElementById('lessonCount').textContent = `${index + 1} of ${lessons.length}`;
+ document.getElementById('lessonTitle').textContent = lesson.title;
+ document.getElementById('lessonDescription').textContent = 'Lesson visual and learning material.';
+ document.getElementById('imageCaption').textContent = `Lesson ${index + 1} · ${lesson.title}`;
+ image.alt = `Lesson ${index + 1}: ${lesson.title}`;
+ ctx.clearRect(0, 0, canvas.width, canvas.height);
+ image.src = lesson.image;
+ resetView();
+}
+buttons.forEach(button => button.addEventListener('click', () => showLesson(Number(button.dataset.index))));
+setMode('pan');
+
+// Examination menu and scheduled access windows (browser local date).
+(() => {
+ const modal = document.getElementById('examModal');
+ const openLink = document.getElementById('examinationNavLink');
+ const closeBtn = document.getElementById('examModalClose');
+ if (!modal || !openLink || !closeBtn) return;
+
+ const todayISO = () => {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+ };
+
+ function refreshExamAvailability() {
+  const today = todayISO();
+  modal.querySelectorAll('.exam-card').forEach(card => {
+   const link = card.querySelector('.exam-link');
+   const status = card.querySelector('.exam-status');
+   if (today < card.dataset.start) {
+    status.textContent = 'Opens on ' + card.dataset.start;
+    status.className = 'exam-status upcoming';
+    link.setAttribute('aria-disabled','true');
+    link.setAttribute('tabindex','-1');
+   } else if (today > card.dataset.end) {
+    status.textContent = 'Exam period has ended';
+    status.className = 'exam-status closed';
+    link.setAttribute('aria-disabled','true');
+    link.setAttribute('tabindex','-1');
+   } else {
+    status.textContent = 'Available now';
+    status.className = 'exam-status available';
+    link.removeAttribute('aria-disabled');
+    link.removeAttribute('tabindex');
+   }
+  });
+ }
+
+ function openModal(event) {
+  event.preventDefault();
+  refreshExamAvailability();
+  modal.classList.add('open');
+  closeBtn.focus();
+ }
+ function closeModal() {
+  modal.classList.remove('open');
+  openLink.focus();
+ }
+ openLink.addEventListener('click', openModal);
+ closeBtn.addEventListener('click', closeModal);
+ modal.addEventListener('click', event => {
+  if (event.target === modal) closeModal();
+ });
+ document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && modal.classList.contains('open')) closeModal();
+ });
+ refreshExamAvailability();
+})();
+
+</script>
+</body></html>
